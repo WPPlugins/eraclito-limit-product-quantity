@@ -1,114 +1,205 @@
 <?php
-/*
-Plugin Name: Eraclito Limit Product Quantity
-Plugin URI:   https://www.eraclito.it/applicazioni-web/eraclito-limit-product-quantity/
-Description: Limita la quantità massima acquistabile di un prodotto per ordine e avvisa l'utente se viene raggiunto il limite sulla pagina del prodotto.
-Version: 1.3
-Author: Alessio Rosi - Eraclito
-Author:       Eraclito - Alessio Rosi 
-Author URI:   https://www.eraclito.it
-License:      GPL2
-License URI:  https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain:  eraclito-limit-product-quantity
-Domain Path:  /languages
-*/
+/**
+ * Plugin Name: Eraclito Limit Product Quantity
+ * Plugin URI: https://www.eraclito.it
+ * Description: Limita la quantità massima acquistabile di un prodotto per ordine e avvisa l'utente se viene raggiunto il limite sulla pagina del prodotto.
+ * Version: 2.0.0
+ * Author: Alessio Rosi - Eraclito
+ * Author URI: https://www.eraclito.it
+ * License: GPL2
+ * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain: eraclito-limit-product-quantity
+ * Domain Path: /languages
+ * Requires at least: 5.8
+ * Tested up to: 6.8.3
+ * Requires PHP: 7.4
+ * WC requires at least: 5.0
+ * WC tested up to: 10.3.4
+ *
+ * @package Eraclito_Limit_Product_Quantity
+ */
 
-if (!defined('ABSPATH')) {
-    exit; // Exit if accessed directly
+// Exit if accessed directly.
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
 }
 
-class Eraclito_Limit_Product_Quantity {
+// Define plugin constants.
+define( 'ELPQ_VERSION', '2.0.0' );
+define( 'ELPQ_PLUGIN_FILE', __FILE__ );
+define( 'ELPQ_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'ELPQ_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
+define( 'ELPQ_PLUGIN_BASENAME', plugin_basename( __FILE__ ) );
 
-    public function __construct() {
-        // Aggiungi il campo personalizzato nel tab Generale
-        add_action('woocommerce_product_options_general_product_data', array($this, 'add_custom_quantity_field'));
+/**
+ * Main plugin class.
+ *
+ * @class Eraclito_Limit_Product_Quantity
+ */
+final class Eraclito_Limit_Product_Quantity {
 
-        // Salva il campo personalizzato
-        add_action('woocommerce_process_product_meta', array($this, 'save_custom_quantity_field'));
+	/**
+	 * The single instance of the class.
+	 *
+	 * @var Eraclito_Limit_Product_Quantity
+	 */
+	protected static $instance = null;
 
-        // Controlla la quantità nel carrello
-        add_action('woocommerce_check_cart_items', array($this, 'check_cart_quantities'));
+	/**
+	 * Main instance.
+	 * Ensures only one instance is loaded or can be loaded.
+	 *
+	 * @return Eraclito_Limit_Product_Quantity
+	 */
+	public static function instance() {
+		if ( is_null( self::$instance ) ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
 
-        // Aggiungi il controllo in frontend per limitare la quantità
-        add_action('wp_enqueue_scripts', array($this, 'enqueue_custom_script'));
+	/**
+	 * Constructor.
+	 */
+	public function __construct() {
+		$this->init_hooks();
+	}
 
-        // Verifica la quantità al momento dell'aggiunta al carrello
-        add_filter('woocommerce_add_to_cart_quantity', array($this, 'limit_quantity_on_add_to_cart'), 10, 2);
+	/**
+	 * Initialize hooks.
+	 */
+	private function init_hooks() {
+		// Check if WooCommerce is active.
+		add_action( 'plugins_loaded', array( $this, 'check_dependencies' ) );
 
-        // Notifica l'utente se è stata raggiunta la quantità massima
-        add_filter('woocommerce_add_to_cart_validation', array($this, 'notify_if_max_quantity_reached'), 10, 3);
-    }
+		// Load plugin textdomain.
+		add_action( 'plugins_loaded', array( $this, 'load_textdomain' ) );
 
-    // Funzione per aggiungere il campo personalizzato
-    public function add_custom_quantity_field() {
-        woocommerce_wp_text_input(array(
-            'id' => '_max_allowed_quantity',
-            'label' => __('Quantità massima per ordine', 'woocommerce'),
-            'description' => __('Imposta la quantità massima acquistabile per questo prodotto in un singolo ordine.', 'woocommerce'),
-            'desc_tip' => true,
-            'type' => 'number',
-            'custom_attributes' => array(
-                'min' => '1',
-                'step' => '1',
-            ),
-        ));
-    }
+		// Initialize plugin.
+		add_action( 'woocommerce_loaded', array( $this, 'init' ) );
+	}
 
-    // Funzione per salvare il campo personalizzato
-    public function save_custom_quantity_field($post_id) {
-        $max_quantity = isset($_POST['_max_allowed_quantity']) ? intval($_POST['_max_allowed_quantity']) : '';
-        update_post_meta($post_id, '_max_allowed_quantity', $max_quantity);
-    }
+	/**
+	 * Check if WooCommerce is active.
+	 */
+	public function check_dependencies() {
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			add_action( 'admin_notices', array( $this, 'woocommerce_missing_notice' ) );
+			return;
+		}
+	}
 
-    // Funzione per controllare le quantità nel carrello
-    public function check_cart_quantities() {
-        foreach (WC()->cart->get_cart() as $cart_item_key => $cart_item) {
-            $product_id = $cart_item['product_id'];
-            $max_quantity = get_post_meta($product_id, '_max_allowed_quantity', true);
+	/**
+	 * Display notice if WooCommerce is missing.
+	 */
+	public function woocommerce_missing_notice() {
+		?>
+		<div class="notice notice-error">
+			<p>
+				<?php
+				echo wp_kses_post(
+					sprintf(
+						/* translators: %s: WooCommerce plugin link */
+						__( '<strong>Eraclito Limit Product Quantity</strong> richiede che %s sia installato e attivo.', 'eraclito-limit-product-quantity' ),
+						'<a href="https://wordpress.org/plugins/woocommerce/" target="_blank">WooCommerce</a>'
+					)
+				);
+				?>
+			</p>
+		</div>
+		<?php
+	}
 
-            if ($max_quantity && $cart_item['quantity'] > $max_quantity) {
-                wc_add_notice(sprintf(__('La quantità massima acquistabile per "%s" è %d.', 'woocommerce'), $cart_item['data']->get_name(), $max_quantity), 'error');
-                WC()->cart->set_quantity($cart_item_key, $max_quantity);
-            }
-        }
-    }
+	/**
+	 * Load plugin textdomain.
+	 */
+	public function load_textdomain() {
+		load_plugin_textdomain(
+			'eraclito-limit-product-quantity',
+			false,
+			dirname( ELPQ_PLUGIN_BASENAME ) . '/languages'
+		);
+	}
 
-    // Funzione per aggiungere lo script JS in frontend
-    public function enqueue_custom_script() {
-        if (is_product()) {
-            global $post;
-            $product_id = $post->ID;
-            $max_quantity = get_post_meta($product_id, '_max_allowed_quantity', true);
+	/**
+	 * Initialize the plugin.
+	 */
+	public function init() {
+		// Include required files.
+		$this->includes();
 
-            if ($max_quantity) {
-                wp_enqueue_script('limit-product-quantity', plugin_dir_url(__FILE__) . 'js/eraclito-limit-product-quantity.js', array('jquery'), '1.0', true);
-                wp_localize_script('limit-product-quantity', 'lpq_params', array(
-                    'max_quantity' => $max_quantity,
-                    'notice_message' => sprintf(__('La quantità massima acquistabile per questo prodotto è %d.', 'woocommerce'), $max_quantity),
-                ));
-            }
-        }
-    }
+		// Initialize components.
+		$this->init_components();
 
-    // Funzione per limitare la quantità quando si aggiunge al carrello
-    public function limit_quantity_on_add_to_cart($quantity, $product_id) {
-        $max_quantity = get_post_meta($product_id, '_max_allowed_quantity', true);
-        if ($max_quantity && $quantity > $max_quantity) {
-            return $max_quantity;
-        }
-        return $quantity;
-    }
+		// Plugin loaded action.
+		do_action( 'elpq_loaded' );
+	}
 
-    // Funzione per notificare se è stata raggiunta la quantità massima
-    public function notify_if_max_quantity_reached($passed, $product_id, $quantity) {
-        $max_quantity = get_post_meta($product_id, '_max_allowed_quantity', true);
+	/**
+	 * Include required files.
+	 */
+	private function includes() {
+		require_once ELPQ_PLUGIN_DIR . 'classes/class-elpq-admin.php';
+		require_once ELPQ_PLUGIN_DIR . 'classes/class-elpq-frontend.php';
+		require_once ELPQ_PLUGIN_DIR . 'classes/class-elpq-cart.php';
+		require_once ELPQ_PLUGIN_DIR . 'classes/class-elpq-assets.php';
+	}
 
-        if ($max_quantity && $quantity >= $max_quantity) {
-            wc_add_notice(sprintf(__('Hai raggiunto il numero massimo acquistabile di "%s".', 'woocommerce'), get_the_title($product_id)), 'notice');
-        }
+	/**
+	 * Initialize plugin components.
+	 */
+	private function init_components() {
+		// Initialize admin functionality.
+		if ( is_admin() ) {
+			new ELPQ_Admin();
+		}
 
-        return $passed;
-    }
+		// Initialize frontend functionality.
+		if ( ! is_admin() ) {
+			new ELPQ_Frontend();
+			new ELPQ_Assets();
+		}
+
+		// Initialize cart functionality (both admin and frontend).
+		new ELPQ_Cart();
+	}
+
+	/**
+	 * Get the plugin version.
+	 *
+	 * @return string
+	 */
+	public function get_version() {
+		return ELPQ_VERSION;
+	}
+
+	/**
+	 * Get the plugin directory path.
+	 *
+	 * @return string
+	 */
+	public function plugin_path() {
+		return ELPQ_PLUGIN_DIR;
+	}
+
+	/**
+	 * Get the plugin URL.
+	 *
+	 * @return string
+	 */
+	public function plugin_url() {
+		return ELPQ_PLUGIN_URL;
+	}
 }
 
-new Eraclito_Limit_Product_Quantity();
+/**
+ * Returns the main instance of Eraclito_Limit_Product_Quantity.
+ *
+ * @return Eraclito_Limit_Product_Quantity
+ */
+function ELPQ() {
+	return Eraclito_Limit_Product_Quantity::instance();
+}
+
+// Initialize the plugin.
+ELPQ();
