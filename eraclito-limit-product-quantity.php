@@ -3,7 +3,7 @@
  * Plugin Name: Eraclito Limit Product Quantity
  * Plugin URI: https://www.eraclito.it
  * Description: Limita la quantità massima acquistabile di un prodotto per ordine e avvisa l'utente se viene raggiunto il limite sulla pagina del prodotto.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Author: Alessio Rosi - Eraclito
  * Author URI: https://www.eraclito.it
  * License: GPL2
@@ -11,10 +11,10 @@
  * Text Domain: eraclito-limit-product-quantity
  * Domain Path: /languages
  * Requires at least: 5.8
- * Tested up to: 6.8.3
+ * Tested up to: 6.9
  * Requires PHP: 7.4
  * WC requires at least: 5.0
- * WC tested up to: 10.3.4
+ * WC tested up to: 10.4.3
  *
  * @package Eraclito_Limit_Product_Quantity
  */
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Define plugin constants.
-define( 'ELPQ_VERSION', '2.0.0' );
+define( 'ELPQ_VERSION', '2.0.1' );
 define( 'ELPQ_PLUGIN_FILE', __FILE__ );
 define( 'ELPQ_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ELPQ_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

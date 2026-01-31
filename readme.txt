@@ -1,14 +1,14 @@
 === Eraclito Limit Product Quantity ===
 Contributors: alessio.rosi
-Tags: woocommerce, product, quantity, limit, cart, order limit, max quantity
+Tags: woocommerce, product, max quantity
 Requires at least: 5.8
-Tested up to: 6.8.3
+Tested up to: 6.0
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 5.0
-WC tested up to: 10.3.4
+WC tested up to: 10.4.3
 
 Limita la quantità massima acquistabile di un prodotto per ordine e avvisa l'utente se viene raggiunto il limite.
 
@@ -107,6 +107,10 @@ Sì, il plugin è progettato per essere compatibile con la maggior parte dei plu
 4. Notifica di errore quando viene superato il limite
 
 == Changelog ==
+
+= 2.0.1 =
+* Compatibilità Wordpress 6.9
+* Compatibilità Woocommerce 10.4.3
 
 = 2.0.0 =
 * **Ristrutturazione completa del plugin**
