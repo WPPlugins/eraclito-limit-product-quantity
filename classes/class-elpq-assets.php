@@ -98,7 +98,7 @@ class ELPQ_Assets {
 				font-size: 0.95em;
 			}
 			.elpq-notice::before {
-				content: '\f05a';
+				content: '\\f05a';
 				font-family: 'dashicons';
 				display: inline-block;
 				margin-right: 0.5em;
@@ -106,7 +106,10 @@ class ELPQ_Assets {
 				vertical-align: middle;
 			}
 		";
-		wp_add_inline_style( 'woocommerce-general', $custom_css );
+		wp_enqueue_style( 'dashicons' );
+		wp_register_style( 'elpq-frontend', false, array(), ELPQ_VERSION );
+		wp_enqueue_style( 'elpq-frontend' );
+		wp_add_inline_style( 'elpq-frontend', $custom_css );
 	}
 
 	/**
@@ -143,7 +146,9 @@ class ELPQ_Assets {
 				color: #999;
 			}
 		";
-		wp_add_inline_style( 'wp-admin', $custom_css );
+		wp_register_style( 'elpq-admin', false, array(), ELPQ_VERSION );
+		wp_enqueue_style( 'elpq-admin' );
+		wp_add_inline_style( 'elpq-admin', $custom_css );
 	}
 
 	/**

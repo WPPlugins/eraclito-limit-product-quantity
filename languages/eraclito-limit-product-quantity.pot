@@ -1,23 +1,26 @@
-# Copyright (C) 2025 Alessio Rosi - Eraclito
+# Copyright (C) 2026 Alessio Rosi - Eraclito
 # This file is distributed under the GPL2.
 # Lingua predefinita: Italiano
 msgid ""
 msgstr ""
-"Project-Id-Version: Eraclito Limit Product Quantity 2.0.0\n"
+"Project-Id-Version: Eraclito Limit Product Quantity 2.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/eraclito-limit-product-quantity\n"
-"POT-Creation-Date: 2025-01-01 00:00:00+00:00\n"
+"POT-Creation-Date: 2026-10-30 00:01+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2025-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Alessio Rosi <info@eraclito.it>\n"
 "Language-Team: Eraclito <info@eraclito.it>\n"
 "Language: it_IT\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Eraclito Limit Product Quantity 2.0.0\n"
+"X-Generator: Eraclito Limit Product Quantity 2.0.3\n"
 
-#: eraclito-limit-product-quantity.php:103
-msgid "<strong>Eraclito Limit Product Quantity</strong> richiede che %s sia installato e attivo."
+#: eraclito-limit-product-quantity.php:104
+#, php-format
+msgid ""
+"<strong>Eraclito Limit Product Quantity</strong> richiede che %s sia "
+"installato e attivo."
 msgstr ""
 
 #: classes/class-elpq-admin.php:62
@@ -25,43 +28,78 @@ msgid "Quantità massima per ordine"
 msgstr ""
 
 #: classes/class-elpq-admin.php:63
-msgid "Imposta la quantità massima acquistabile per questo prodotto in un singolo ordine. Lascia vuoto per nessun limite."
+msgid ""
+"Imposta la quantità massima acquistabile per questo prodotto in un singolo "
+"ordine. Lascia vuoto per nessun limite."
 msgstr ""
 
 #: classes/class-elpq-admin.php:114
 msgid "Limite Quantità"
 msgstr ""
 
-#: classes/class-elpq-frontend.php:85
-msgid "Puoi acquistare al massimo %d unità di questo prodotto per ordine."
-msgid_plural "Puoi acquistare al massimo %d unità di questo prodotto per ordine."
-msgstr[0] ""
-msgstr[1] ""
-
-#: classes/class-elpq-cart.php:69
-msgid "questo prodotto"
-msgstr ""
-
-#: classes/class-elpq-cart.php:74
-msgid "Non puoi aggiungere questa quantità di \"%1$s\" al carrello. Il limite massimo è %2$d e ne hai già %3$d nel carrello."
-msgstr ""
-
-#: classes/class-elpq-cart.php:93
-msgid "Hai raggiunto il limite massimo acquistabile per \"%1$s\" (%2$d unità)."
-msgstr ""
-
-#: classes/class-elpq-cart.php:158
-msgid "La quantità di \"%1$s\" nel carrello è stata ridotta al massimo consentito (%2$d unità)."
-msgstr ""
-
-#: classes/class-elpq-cart.php:195
-msgid "La quantità massima acquistabile per \"%1$s\" è %2$d unità."
-msgstr ""
-
+#. translators: %d: maximum quantity
 #: classes/class-elpq-assets.php:80
+#, php-format
 msgid "La quantità massima acquistabile per questo prodotto è %d."
 msgstr ""
 
 #: classes/class-elpq-assets.php:85
 msgid "Hai raggiunto il limite massimo."
 msgstr ""
+
+#: classes/class-elpq-cart.php:72 classes/class-elpq-cart.php:91
+#: classes/class-elpq-cart.php:147
+msgid "questo prodotto"
+msgstr ""
+
+#. translators: 1: product name, 2: maximum quantity, 3: current cart quantity
+#: classes/class-elpq-cart.php:77
+#, php-format
+msgid ""
+"Non puoi aggiungere questa quantità di \"%1$s\" al carrello. Il limite "
+"massimo è %2$d e ne hai già %3$d nel carrello."
+msgstr ""
+
+#. translators: 1: product name, 2: maximum quantity
+#: classes/class-elpq-cart.php:96
+#, php-format
+msgid "Hai raggiunto il limite massimo acquistabile per \"%1$s\" (%2$d unità)."
+msgstr ""
+
+#. translators: 1: product name, 2: maximum quantity, 3: quantity added to cart
+#: classes/class-elpq-cart.php:152
+#, php-format
+msgid ""
+"La quantità richiesta per \"%1$s\" supera il limite massimo di %2$d unità "
+"per ordine. È stata riportata alla quantità consentita: %3$d."
+msgstr ""
+
+#. translators: 1: product name, 2: maximum quantity
+#: classes/class-elpq-cart.php:160
+#, php-format
+msgid ""
+"La quantità richiesta per \"%1$s\" supera il limite massimo di %2$d unità "
+"per ordine, già raggiunto nel carrello. Nessuna unità aggiunta."
+msgstr ""
+
+#. translators: 1: product name, 2: maximum quantity
+#: classes/class-elpq-cart.php:192
+#, php-format
+msgid ""
+"La quantità di \"%1$s\" nel carrello è stata ridotta al massimo consentito "
+"(%2$d unità)."
+msgstr ""
+
+#. translators: 1: product name, 2: maximum quantity
+#: classes/class-elpq-cart.php:229
+#, php-format
+msgid "La quantità massima acquistabile per \"%1$s\" è %2$d unità."
+msgstr ""
+
+#: classes/class-elpq-frontend.php:85
+#, php-format
+msgid "Puoi acquistare al massimo %d unità di questo prodotto per ordine."
+msgid_plural ""
+"Puoi acquistare al massimo %d unità di questo prodotto per ordine."
+msgstr[0] ""
+msgstr[1] ""

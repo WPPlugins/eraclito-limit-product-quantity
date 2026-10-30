@@ -110,7 +110,7 @@
 
 			// Create notice element.
 			const $notice = $( '<div/>' )
-				.addClass( elpqData.errorClass )
+				.addClass( elpqData.errorClass + ' elpq-js-notice' )
 				.html( '<p>' + this.noticeMessage + '</p>' )
 				.hide()
 				.fadeIn( 300 );
@@ -130,7 +130,7 @@
 		 * Clear all notices.
 		 */
 		clearNotices: function() {
-			$( '.' + elpqData.errorClass ).fadeOut( 200, function() {
+			$( '.elpq-js-notice' ).fadeOut( 200, function() {
 				$( this ).remove();
 			});
 		}

@@ -41,6 +41,9 @@ class ELPQ_Cart {
 
 		// Validate cart update.
 		add_filter( 'woocommerce_update_cart_validation', array( $this, 'validate_cart_update' ), 10, 4 );
+
+		// Expose the limit to the Cart/Checkout blocks (Store API).
+		add_filter( 'woocommerce_store_api_product_quantity_maximum', array( $this, 'store_api_maximum_quantity' ), 10, 3 );
 	}
 
 	/**
@@ -115,21 +118,52 @@ class ELPQ_Cart {
 			return $quantity;
 		}
 
-		// Limit to max quantity.
-		if ( $quantity > $max_quantity ) {
-			return $max_quantity;
-		}
+		// Quantity still available considering what is already in the cart.
+		$available = max( 0, $max_quantity - $this->get_cart_product_quantity( $product_id ) );
 
-		// Check existing cart quantity.
-		$cart_quantity = $this->get_cart_product_quantity( $product_id );
-		$available = $max_quantity - $cart_quantity;
-
-		// Ensure we don't exceed the limit.
+		// Reduce to the allowed quantity and warn the customer.
 		if ( $quantity > $available ) {
-			return $available > 0 ? $available : 0;
+			$this->add_adjusted_notice( $product_id, $max_quantity, $available );
+			return $available;
 		}
 
 		return $quantity;
+	}
+
+	/**
+	 * Add a WooCommerce notice when the requested quantity is reduced.
+	 *
+	 * @param int $product_id   Product ID.
+	 * @param int $max_quantity Maximum quantity allowed per order.
+	 * @param int $new_quantity Quantity actually added to the cart.
+	 */
+	private function add_adjusted_notice( $product_id, $max_quantity, $new_quantity ) {
+		// Store API (blocks) requests have no notice rendering.
+		if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+			return;
+		}
+
+		$product      = wc_get_product( $product_id );
+		$product_name = $product ? $product->get_name() : __( 'questo prodotto', 'eraclito-limit-product-quantity' );
+
+		if ( $new_quantity > 0 ) {
+			$message = sprintf(
+				/* translators: 1: product name, 2: maximum quantity, 3: quantity added to cart */
+				__( 'La quantità richiesta per "%1$s" supera il limite massimo di %2$d unità per ordine. È stata riportata alla quantità consentita: %3$d.', 'eraclito-limit-product-quantity' ),
+				$product_name,
+				$max_quantity,
+				$new_quantity
+			);
+		} else {
+			$message = sprintf(
+				/* translators: 1: product name, 2: maximum quantity */
+				__( 'La quantità richiesta per "%1$s" supera il limite massimo di %2$d unità per ordine, già raggiunto nel carrello. Nessuna unità aggiunta.', 'eraclito-limit-product-quantity' ),
+				$product_name,
+				$max_quantity
+			);
+		}
+
+		wc_add_notice( $message, 'notice' );
 	}
 
 	/**
@@ -206,6 +240,25 @@ class ELPQ_Cart {
 	}
 
 	/**
+	 * Limit maximum quantity in Cart/Checkout blocks.
+	 *
+	 * @param int        $value     Current maximum quantity.
+	 * @param WC_Product $product   Product object.
+	 * @param array|null $cart_item Cart item, if any.
+	 * @return int Maximum quantity.
+	 */
+	public function store_api_maximum_quantity( $value, $product, $cart_item = null ) {
+		$product_id   = $product->get_parent_id() ? $product->get_parent_id() : $product->get_id();
+		$max_quantity = ELPQ_Admin::get_max_quantity( $product_id );
+
+		if ( ! $max_quantity ) {
+			return $value;
+		}
+
+		return $value ? min( (int) $value, $max_quantity ) : $max_quantity;
+	}
+
+	/**
 	 * Get total quantity of a product in cart.
 	 *
 	 * @param int $product_id Product ID.
@@ -219,7 +272,7 @@ class ELPQ_Cart {
 		$quantity = 0;
 
 		foreach ( WC()->cart->get_cart() as $cart_item ) {
-			if ( $cart_item['product_id'] === $product_id ) {
+			if ( absint( $cart_item['product_id'] ) === absint( $product_id ) ) {
 				$quantity += $cart_item['quantity'];
 			}
 		}

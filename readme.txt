@@ -2,13 +2,13 @@
 Contributors: alessio.rosi
 Tags: woocommerce, product, max quantity
 Requires at least: 5.8
-Tested up to: 7.1
+Tested up to: 7.1.4
 Requires PHP: 7.4
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 5.0
-WC tested up to: 11.0.1
+WC tested up to: 11.2.1
 
 Limita la quantità massima acquistabile di un prodotto per ordine e avvisa l'utente se viene raggiunto il limite.
 
@@ -107,6 +107,14 @@ Sì, il plugin è progettato per essere compatibile con la maggior parte dei plu
 4. Notifica di errore quando viene superato il limite
 
 == Changelog ==
+
+= 2.0.3 =
+* Compatibilità WordPress 7.1.4 e WooCommerce 11.2.1
+* Dichiarata compatibilità con HPOS e Cart/Checkout a blocchi
+* Limite applicato anche nel blocco Carrello (Store API)
+* Avviso WooCommerce quando la quantità richiesta supera il limite e viene riportata a quella consentita
+* Fix conteggio quantità nel carrello, icona dell'avviso e caricamento CSS in admin
+* Aggiunte traduzioni en_US e it_IT
 
 = 2.0.2 =
 * Compatibilità Wordpress 7.1
