@@ -82,8 +82,8 @@ class ELPQ_Frontend {
 			$notice = sprintf(
 				/* translators: %d: maximum quantity allowed */
 				_n(
-					'Puoi acquistare al massimo %d unità di questo prodotto per ordine.',
-					'Puoi acquistare al massimo %d unità di questo prodotto per ordine.',
+					'You can purchase a maximum of %d unit of this product per order.',
+					'You can purchase a maximum of %d units of this product per order.',
 					$max_quantity,
 					'eraclito-limit-product-quantity'
 				),

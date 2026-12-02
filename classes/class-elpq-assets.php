@@ -77,12 +77,12 @@ class ELPQ_Assets {
 				'maxQuantity'    => $max_quantity,
 				'noticeMessage'  => sprintf(
 					/* translators: %d: maximum quantity */
-					__( 'La quantità massima acquistabile per questo prodotto è %d.', 'eraclito-limit-product-quantity' ),
+					__( 'The maximum purchasable quantity for this product is %d.', 'eraclito-limit-product-quantity' ),
 					$max_quantity
 				),
 				'errorClass'     => 'woocommerce-error',
 				'i18n'           => array(
-					'maxReached' => __( 'Hai raggiunto il limite massimo.', 'eraclito-limit-product-quantity' ),
+					'maxReached' => __( 'You have reached the maximum limit.', 'eraclito-limit-product-quantity' ),
 				),
 			)
 		);
@@ -136,7 +136,7 @@ class ELPQ_Assets {
 			.elpq-limit-badge {
 				display: inline-block;
 				padding: 2px 8px;
-				background-color: #2196F3;
+				background-color: #1d4f91;
 				color: #fff;
 				border-radius: 3px;
 				font-size: 12px;
@@ -144,6 +144,11 @@ class ELPQ_Assets {
 			}
 			.elpq-no-limit {
 				color: #999;
+			}
+			.wp-list-table th.column-max_quantity,
+			.wp-list-table td.column-max_quantity {
+				width: 110px;
+				text-align: center;
 			}
 		";
 		wp_register_style( 'elpq-admin', false, array(), ELPQ_VERSION );

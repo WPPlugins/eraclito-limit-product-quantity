@@ -1,146 +1,112 @@
 === Eraclito Limit Product Quantity ===
 Contributors: alessio.rosi
-Tags: woocommerce, product, max quantity
+Tags: woocommerce, product, max quantity, limit quantity, cart
 Requires at least: 5.8
-Tested up to: 7.1.4
+Tested up to: 7.1.5
 Requires PHP: 7.4
-Stable tag: 2.0.3
+Stable tag: 2.1.0
 License: GPL2
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-WC requires at least: 5.0
-WC tested up to: 11.2.1
 
-Limita la quantità massima acquistabile di un prodotto per ordine e avvisa l'utente se viene raggiunto il limite.
+Limit the maximum quantity of a product that can be purchased per order and warn customers when the limit is reached.
 
 == Description ==
 
-**Eraclito Limit Product Quantity** è un plugin WooCommerce che ti permette di impostare un limite massimo alla quantità acquistabile di ogni prodotto in un singolo ordine. Perfetto per gestire prodotti con disponibilità limitata, offerte speciali o per prevenire acquisti in massa.
+**Eraclito Limit Product Quantity** lets you set a maximum quantity for each WooCommerce product in a single order. Perfect for products with limited availability, special offers, or to prevent bulk purchases.
 
-## ✨ Caratteristiche Principali
+**Features**
 
-- ✅ **Limite personalizzabile per prodotto**: Imposta un limite diverso per ogni prodotto
-- ✅ **Validazione in tempo reale**: L'utente viene avvisato immediatamente se supera il limite
-- ✅ **Controllo nel carrello**: Validazione automatica delle quantità nel carrello
-- ✅ **Notifiche utente**: Messaggi informativi chiari quando viene raggiunto il limite
-- ✅ **Integrazione perfetta**: Si integra nativamente con WooCommerce senza conflitti
-- ✅ **Colonna personalizzata**: Visualizza i limiti direttamente nella lista prodotti in admin
-- ✅ **Multilingua**: Supporto completo per le traduzioni (italiano predefinito)
-- ✅ **Best Practice WordPress**: Codice pulito, sicuro e ben documentato
-- ✅ **Architettura OOP**: Struttura modulare basata su classi
+* Custom limit for each product
+* Quantity input capped on the product page, with an informative notice
+* Cart validation: excess quantities are reduced to the allowed maximum, with a clear message
+* Works with the Cart and Checkout blocks (Store API)
+* Limit column in the admin products list
+* Compatible with High-Performance Order Storage (HPOS)
+* English interface, Italian translation included
 
-## 🎯 Casi d'uso
+**Use cases**
 
-- Limitare acquisti di prodotti in promozione
-- Gestire prodotti con scorte limitate
-- Prevenire acquisti in massa da reseller
-- Controllare la distribuzione di prodotti esclusivi
-- Impostare limiti per prodotti in fase di test
+* Limit purchases of products on sale
+* Manage products with limited stock
+* Prevent bulk purchases from resellers
+* Control the distribution of exclusive products
+
+Requires WooCommerce 5.0 or higher. Tested with WooCommerce 11.3.1.
+
+= More plugins by Eraclito =
+
+* [Pause Sales on Woo](https://wordpress.org/plugins/pause-sales-on-woo/) - pause WooCommerce sales and show a custom banner message to your customers.
+* [Payment Method Order Column](https://wordpress.org/plugins/payment-method-order-column/) - add a payment method column to the WooCommerce orders list, with filtering and sorting.
+* [Woocommerce Poste Delivery Business PRO](https://www.eraclito.it/woocommerce-poste-delivery-business/) - integrate Poste Italiane Delivery Business shipping and tracking into WooCommerce.
 
 == Installation ==
 
-= Installazione automatica =
-
-1. Accedi alla dashboard di WordPress
-2. Vai su Plugin > Aggiungi nuovo
-3. Cerca "Eraclito Limit Product Quantity"
-4. Clicca su "Installa ora" e poi su "Attiva"
-
-= Installazione manuale =
-
-1. Scarica il file ZIP del plugin
-2. Accedi alla dashboard di WordPress
-3. Vai su Plugin > Aggiungi nuovo > Carica plugin
-4. Seleziona il file ZIP scaricato
-5. Clicca su "Installa ora" e poi su "Attiva"
-
-= Dopo l'installazione =
-
-1. Assicurati che WooCommerce sia installato e attivo
-2. Vai su Prodotti > Modifica prodotto
-3. Nel tab "Generale", troverai il campo "Quantità massima per ordine"
-
-## 🚀 Come Funziona
-
-### Configurazione di un Prodotto
-
-1. Assicurati che WooCommerce sia installato e attivo
-2. Vai su **Prodotti > Modifica prodotto**
-3. Nel tab **"Generale"**, troverai il campo **"Quantità massima per ordine"**
-4. Imposta il limite desiderato (es. 5)
-5. Salva il prodotto
-
-### Comportamento Utente
-
-- L'utente vede un messaggio informativo sulla pagina del prodotto
-- Il campo quantità ha un limite massimo impostato
-- Se l'utente prova a superare il limite, riceve un avviso
-- Nel carrello, le quantità vengono validate automaticamente
-- Le quantità eccessive vengono ridotte al massimo consentito
+1. Install the plugin from the WordPress plugin directory, or upload the plugin folder to `/wp-content/plugins/`.
+2. Activate the plugin from the Plugins menu. WooCommerce must be installed and active.
+3. Edit a product and open the General tab of Product data.
+4. Set the "Maximum quantity per order" field and save the product.
 
 == Frequently Asked Questions ==
 
-= Il plugin funziona con tutti i tipi di prodotto? =
+= Does it work with all product types? =
 
-Sì, il plugin funziona con prodotti semplici, variabili e tutti i tipi di prodotto supportati da WooCommerce.
+Yes, with simple products, variable products and all product types supported by WooCommerce.
 
-= Cosa succede se un utente ha già superato il limite nel carrello? =
+= What happens if a customer already exceeds the limit in the cart? =
 
-Il plugin ridurrà automaticamente la quantità al massimo consentito e mostrerà un messaggio all'utente.
+The quantity is automatically reduced to the maximum allowed and a message is shown.
 
-= Posso impostare limiti diversi per prodotti diversi? =
+= Can I set different limits for different products? =
 
-Sì, ogni prodotto può avere il suo limite personalizzato.
+Yes, every product can have its own limit. Products without a limit are not restricted.
 
-= Il limite si applica anche agli ordini multipli? =
+= Does the limit apply across multiple orders? =
 
-No, il limite si applica solo a un singolo ordine. Gli utenti possono effettuare più ordini separati.
+No, the limit applies to a single order. Customers can place more separate orders.
 
-= Il plugin è compatibile con altri plugin di WooCommerce? =
+= How do I remove the limit from a product? =
 
-Sì, il plugin è progettato per essere compatibile con la maggior parte dei plugin WooCommerce. In caso di problemi, contatta il supporto.
+Leave the "Maximum quantity per order" field empty and save the product.
 
 == Screenshots ==
 
-1. Campo personalizzato nella pagina di modifica prodotto
-2. Messaggio informativo sulla pagina del prodotto
-3. Colonna personalizzata nella lista prodotti in admin
-4. Notifica di errore quando viene superato il limite
+1. The "Maximum quantity per order" field in the product data panel
+2. Informative notice and quantity cap on the product page
+3. Limit column in the admin products list
+4. Notice shown when the requested quantity exceeds the limit
 
 == Changelog ==
 
+= 2.1.0 =
+* Interface strings are now in English, Italian translation included.
+* Verified compatibility with WordPress 7.1.5 and WooCommerce 11.3.1.
+* Admin limit badge now uses the Eraclito palette.
+* Added icons, banner and screenshots for the plugin directory.
+
 = 2.0.3 =
-* Compatibilità WordPress 7.1.4 e WooCommerce 11.2.1
-* Dichiarata compatibilità con HPOS e Cart/Checkout a blocchi
-* Limite applicato anche nel blocco Carrello (Store API)
-* Avviso WooCommerce quando la quantità richiesta supera il limite e viene riportata a quella consentita
-* Fix conteggio quantità nel carrello, icona dell'avviso e caricamento CSS in admin
-* Aggiunte traduzioni en_US e it_IT
+* WordPress 7.1.4 and WooCommerce 11.2.1 compatibility
+* Declared compatibility with HPOS and Cart/Checkout blocks
+* Limit also enforced in the Cart block (Store API)
+* WooCommerce notice when the requested quantity exceeds the limit and is reduced
+* Fix cart quantity count, notice icon and admin CSS loading
+* Added en_US and it_IT translations
 
 = 2.0.2 =
-* Compatibilità Wordpress 7.1
-* Compatibilità Woocommerce 11.0.1
+* WordPress 7.1 compatibility
+* WooCommerce 11.0.1 compatibility
 
 = 2.0.1 =
-* Compatibilità Wordpress 6.9
-* Compatibilità Woocommerce 10.4.3
+* WordPress 6.9 compatibility
+* WooCommerce 10.4.3 compatibility
 
 = 2.0.0 =
-* **Ristrutturazione completa del plugin**
-* Architettura basata su classi OOP seguendo le best practice WordPress
-* Separazione delle responsabilità in classi dedicate (Admin, Frontend, Cart, Assets)
-* Sistema di gestione delle traduzioni migliorato
-* File POT generato per supporto multilingua
-* Validazione migliorata con controlli in tempo reale
-* Messaggi utente più chiari e informativi
-* Aggiunta colonna personalizzata nella lista prodotti admin
-* Codice ottimizzato e documentato con PHPDoc
-* Controllo dipendenze WooCommerce all'attivazione
-* Gestione assets migliorata con caricamento condizionale
-* JavaScript riscritto con pattern modulare
-* Compatibilità dichiarata con WooCommerce HPOS
-* Sicurezza migliorata con sanitizzazione e validazione dati
-* Prefissi costanti per evitare conflitti (ELPQ_)
-* Hook personalizzati per sviluppatori (`elpq_loaded`)
+* Complete restructuring with an OOP, class-based architecture
+* Improved translation system and POT file
+* Improved validation and clearer user messages
+* Custom column in the admin products list
+* Declared HPOS compatibility
+* Improved security with data sanitization and validation
+* Developer hook `elpq_loaded`
 
 = 1.3 =
 * First public release
@@ -153,5 +119,5 @@ Sì, il plugin è progettato per essere compatibile con la maggior parte dei plu
 
 == Upgrade Notice ==
 
-= 2.0.0 =
-Versione completamente riscritta con architettura migliorata e nuove funzionalità. Si consiglia il backup prima dell'aggiornamento. Tutti i dati esistenti verranno preservati.
+= 2.1.0 =
+Interface strings are now in English (Italian translation included). No settings are changed.

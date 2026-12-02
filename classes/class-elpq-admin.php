@@ -59,8 +59,8 @@ class ELPQ_Admin {
 		woocommerce_wp_text_input(
 			array(
 				'id'                => self::META_KEY,
-				'label'             => __( 'Quantità massima per ordine', 'eraclito-limit-product-quantity' ),
-				'description'       => __( 'Imposta la quantità massima acquistabile per questo prodotto in un singolo ordine. Lascia vuoto per nessun limite.', 'eraclito-limit-product-quantity' ),
+				'label'             => __( 'Maximum quantity per order', 'eraclito-limit-product-quantity' ),
+				'description'       => __( 'Set the maximum quantity of this product that can be purchased in a single order. Leave empty for no limit.', 'eraclito-limit-product-quantity' ),
 				'desc_tip'          => true,
 				'type'              => 'number',
 				'custom_attributes' => array(
@@ -80,6 +80,8 @@ class ELPQ_Admin {
 	 * @param int $post_id The post ID.
 	 */
 	public function save_quantity_field( $post_id ) {
+		// Nonce is verified by WooCommerce before this hook runs.
+		// phpcs:disable WordPress.Security.NonceVerification.Missing
 		// Check if the field is set.
 		if ( ! isset( $_POST[ self::META_KEY ] ) ) {
 			delete_post_meta( $post_id, self::META_KEY );
@@ -87,7 +89,8 @@ class ELPQ_Admin {
 		}
 
 		// Sanitize and validate the value.
-		$max_quantity = absint( $_POST[ self::META_KEY ] );
+		$max_quantity = absint( wp_unslash( $_POST[ self::META_KEY ] ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
 
 		// Save or delete the meta.
 		if ( $max_quantity > 0 ) {
@@ -111,7 +114,7 @@ class ELPQ_Admin {
 
 			// Add our column after the price column.
 			if ( 'price' === $key ) {
-				$new_columns['max_quantity'] = __( 'Limite Quantità', 'eraclito-limit-product-quantity' );
+				$new_columns['max_quantity'] = __( 'Quantity limit', 'eraclito-limit-product-quantity' );
 			}
 		}
 

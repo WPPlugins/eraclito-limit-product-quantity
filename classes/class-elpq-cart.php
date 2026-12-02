@@ -69,12 +69,12 @@ class ELPQ_Cart {
 
 		if ( $total_quantity > $max_quantity ) {
 			$product = wc_get_product( $product_id );
-			$product_name = $product ? $product->get_name() : __( 'questo prodotto', 'eraclito-limit-product-quantity' );
+			$product_name = $product ? $product->get_name() : __( 'this product', 'eraclito-limit-product-quantity' );
 
 			wc_add_notice(
 				sprintf(
 					/* translators: 1: product name, 2: maximum quantity, 3: current cart quantity */
-					__( 'Non puoi aggiungere questa quantità di "%1$s" al carrello. Il limite massimo è %2$d e ne hai già %3$d nel carrello.', 'eraclito-limit-product-quantity' ),
+					__( 'You cannot add this quantity of "%1$s" to the cart. The maximum limit is %2$d and you already have %3$d in the cart.', 'eraclito-limit-product-quantity' ),
 					$product_name,
 					$max_quantity,
 					$cart_quantity
@@ -88,12 +88,12 @@ class ELPQ_Cart {
 		// If exactly at limit, show info notice.
 		if ( $total_quantity === $max_quantity ) {
 			$product = wc_get_product( $product_id );
-			$product_name = $product ? $product->get_name() : __( 'questo prodotto', 'eraclito-limit-product-quantity' );
+			$product_name = $product ? $product->get_name() : __( 'this product', 'eraclito-limit-product-quantity' );
 
 			wc_add_notice(
 				sprintf(
 					/* translators: 1: product name, 2: maximum quantity */
-					__( 'Hai raggiunto il limite massimo acquistabile per "%1$s" (%2$d unità).', 'eraclito-limit-product-quantity' ),
+					__( 'You have reached the maximum purchasable quantity for "%1$s" (%2$d units).', 'eraclito-limit-product-quantity' ),
 					$product_name,
 					$max_quantity
 				),
@@ -144,12 +144,12 @@ class ELPQ_Cart {
 		}
 
 		$product      = wc_get_product( $product_id );
-		$product_name = $product ? $product->get_name() : __( 'questo prodotto', 'eraclito-limit-product-quantity' );
+		$product_name = $product ? $product->get_name() : __( 'this product', 'eraclito-limit-product-quantity' );
 
 		if ( $new_quantity > 0 ) {
 			$message = sprintf(
 				/* translators: 1: product name, 2: maximum quantity, 3: quantity added to cart */
-				__( 'La quantità richiesta per "%1$s" supera il limite massimo di %2$d unità per ordine. È stata riportata alla quantità consentita: %3$d.', 'eraclito-limit-product-quantity' ),
+				__( 'The requested quantity for "%1$s" exceeds the maximum limit of %2$d units per order. It has been reduced to the allowed quantity: %3$d.', 'eraclito-limit-product-quantity' ),
 				$product_name,
 				$max_quantity,
 				$new_quantity
@@ -157,7 +157,7 @@ class ELPQ_Cart {
 		} else {
 			$message = sprintf(
 				/* translators: 1: product name, 2: maximum quantity */
-				__( 'La quantità richiesta per "%1$s" supera il limite massimo di %2$d unità per ordine, già raggiunto nel carrello. Nessuna unità aggiunta.', 'eraclito-limit-product-quantity' ),
+				__( 'The requested quantity for "%1$s" exceeds the maximum limit of %2$d units per order, which is already reached in the cart. No units were added.', 'eraclito-limit-product-quantity' ),
 				$product_name,
 				$max_quantity
 			);
@@ -189,7 +189,7 @@ class ELPQ_Cart {
 				wc_add_notice(
 					sprintf(
 						/* translators: 1: product name, 2: maximum quantity */
-						__( 'La quantità di "%1$s" nel carrello è stata ridotta al massimo consentito (%2$d unità).', 'eraclito-limit-product-quantity' ),
+						__( 'The quantity of "%1$s" in the cart has been reduced to the maximum allowed (%2$d units).', 'eraclito-limit-product-quantity' ),
 						$product_name,
 						$max_quantity
 					),
@@ -226,7 +226,7 @@ class ELPQ_Cart {
 			wc_add_notice(
 				sprintf(
 					/* translators: 1: product name, 2: maximum quantity */
-					__( 'La quantità massima acquistabile per "%1$s" è %2$d unità.', 'eraclito-limit-product-quantity' ),
+					__( 'The maximum purchasable quantity for "%1$s" is %2$d units.', 'eraclito-limit-product-quantity' ),
 					$product_name,
 					$max_quantity
 				),
